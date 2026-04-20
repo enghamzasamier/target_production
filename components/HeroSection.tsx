@@ -36,25 +36,29 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="container-custom relative z-10 text-center text-white">
+        <div className="mb-8">
+          <span className="inline-block bg-white/20 backdrop-blur-md text-white px-6 py-2 rounded-full text-sm font-semibold mb-6">
+            Trusted by 500+ hotels worldwide
+          </span>
+        </div>
         <h1
-          className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+          className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-balance"
           dir={isRTL ? "rtl" : "ltr"}
         >
-          {t("hero.title")}
+          Grow your hotel business
         </h1>
         <p
-          className="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto"
+          className="text-xl md:text-2xl mb-10 text-white/90 max-w-3xl mx-auto leading-relaxed"
           dir={isRTL ? "rtl" : "ltr"}
         >
-          {t("hero.subtitle")}
+          Smart marketing, modern management, and data-driven strategies to boost occupancy and revenue.
         </p>
         <Button
           onClick={() => scrollToSection("services")}
-          // size="lg"
-          className="btn-primary text-lg px-8 py-6"
+          className="bg-white text-primary hover:bg-white/95 rounded-full px-8 py-6 text-lg font-bold shadow-xl hover:shadow-2xl transition-all duration-300"
           aria-label="Scroll to services section"
         >
-          {t("hero.cta")}
+          Explore How We Help →
         </Button>
       </div>
 

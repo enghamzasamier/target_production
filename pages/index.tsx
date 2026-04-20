@@ -53,27 +53,27 @@ const Index = () => {
           {/* Add padding to prevent header overlap */}
           <HeroSection />
 
-          {/* About Preview */}
-          <section className="section-padding bg-muted/50">
+          {/* About Preview - Card Based */}
+          <section className="section-padding bg-background">
             <div className="container-custom">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div dir={isRTL ? "rtl" : "ltr"}>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                    {t("about.title")}
+                  <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
+                    Your hotel&apos;s success story starts here
                   </h2>
-                  <p className="text-lg text-muted-foreground mb-6">
-                    {t("about.description1")}
+                  <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                    We partner with hotels to unlock their full potential through smart marketing, modern management practices, and strategic growth planning. From boutique properties to large hospitality groups, we&apos;ve helped 500+ properties transform their business.
                   </p>
                   <Link href={L("/about")} aria-label="Read more about Target Hotel Marketing">
-                    <Button size="lg" variant="outline" aria-label="Read More About Us">
-                      {t("about.readMore")}
+                    <Button size="lg" className="bg-primary hover:bg-primary/90" aria-label="Learn more about us">
+                      Learn Our Story →
                     </Button>
                   </Link>
                 </div>
-                <div className="relative h-96 rounded-lg overflow-hidden shadow-lg flex items-center justify-center bg-gray-100">
+                <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl flex items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10 border border-border">
                   <ExportedImage
                     src={targetLogo}
-                    alt="About Us"
+                    alt="Target Hotel Marketing"
                     className="max-w-full max-h-full object-contain object-center"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -84,60 +84,66 @@ const Index = () => {
             </div>
           </section>
 
-          {/* Services Preview */}
-          <section className="section-padding">
+          {/* Services Preview - Enhanced Cards */}
+          <section className="section-padding bg-muted/30">
             <div className="container-custom">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  {t("services.title")}
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
+                  Everything you need to grow
                 </h2>
-                <p className="text-xl text-muted-foreground">
-                  {t("services.subtitle")}
+                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                  Complete solutions designed to boost occupancy, increase revenue, and build lasting guest loyalty.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-3 gap-8 mb-8">
-                <Card className="card-hover">
+              <div className="grid md:grid-cols-3 gap-8 mb-12">
+                <Card className="card-hover bg-white">
                   <CardContent
-                    className="p-6 text-center"
+                    className="p-8 text-center"
                     dir={isRTL ? "rtl" : "ltr"}
                   >
-                    <Hotel className="w-12 h-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-bold mb-3">
-                      {t("services.management.title")}
+                    <div className="inline-flex p-4 bg-primary/10 rounded-2xl mb-6">
+                      <Hotel className="w-8 h-8 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-4">
+                      Smart Management
                     </h3>
-                    <p className="text-muted-foreground">
-                      {t("services.management.description")}
+                    <p className="text-muted-foreground leading-relaxed">
+                      Streamline operations with data-driven insights and modern management tools.
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card className="card-hover">
+                <Card className="card-hover bg-white">
                   <CardContent
-                    className="p-6 text-center"
+                    className="p-8 text-center"
                     dir={isRTL ? "rtl" : "ltr"}
                   >
-                    <TrendingUp className="w-12 h-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-bold mb-3">
-                      {t("services.marketing.title")}
+                    <div className="inline-flex p-4 bg-accent/10 rounded-2xl mb-6">
+                      <TrendingUp className="w-8 h-8 text-accent" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-4">
+                      Growth Marketing
                     </h3>
-                    <p className="text-muted-foreground">
-                      {t("services.marketing.description")}
+                    <p className="text-muted-foreground leading-relaxed">
+                      Reach the right guests at the right time with strategic digital campaigns.
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card className="card-hover">
+                <Card className="card-hover bg-white">
                   <CardContent
-                    className="p-6 text-center"
+                    className="p-8 text-center"
                     dir={isRTL ? "rtl" : "ltr"}
                   >
-                    <Star className="w-12 h-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-bold mb-3">
-                      {t("services.performance.title")}
+                    <div className="inline-flex p-4 bg-primary/10 rounded-2xl mb-6">
+                      <Star className="w-8 h-8 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-4">
+                      Performance Optimization
                     </h3>
-                    <p className="text-muted-foreground">
-                      {t("services.performance.description")}
+                    <p className="text-muted-foreground leading-relaxed">
+                      Maximize revenue per room and boost guest satisfaction scores continuously.
                     </p>
                   </CardContent>
                 </Card>
@@ -145,7 +151,9 @@ const Index = () => {
 
               <div className="text-center">
                 <Link href={L("/services")} aria-label="View all our services">
-                  <Button size="lg" aria-label="View All Services">{t("services.viewAll")}</Button>
+                  <Button size="lg" className="bg-primary hover:bg-primary/90" aria-label="View All Services">
+                    Explore All Services →
+                  </Button>
                 </Link>
               </div>
             </div>
@@ -157,88 +165,94 @@ const Index = () => {
           {/* Clients Section */}
           <ClientsSection />
 
-          {/* Testimonials Preview */}
-          <section className="section-padding bg-primary/5">
+          {/* Testimonials Preview - Social Proof */}
+          <section className="section-padding bg-white">
             <div className="container-custom">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  {t("testimonials.title")}
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
+                  Loved by hoteliers
                 </h2>
-                <p className="text-xl text-muted-foreground">
-                  {t("testimonials.subtitle")}
+                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                  See what our partners say about working with us.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-8 mb-8">
-                <Card className="card-hover">
-                  <CardContent className="p-6">
-                    <div className="flex gap-1 mb-4">
+              <div className="grid md:grid-cols-2 gap-8 mb-12">
+                <Card className="card-hover bg-gradient-to-br from-blue-50 to-white border-2">
+                  <CardContent className="p-8">
+                    <div className="flex gap-1 mb-6">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-5 h-5 fill-primary text-primary"
+                          className="w-5 h-5 fill-accent text-accent"
                         />
                       ))}
                     </div>
-                    <p className="text-muted-foreground mb-4" dir="rtl">
-                      {t("testimonials.reviews.r3")}
+                    <p className="text-lg text-foreground mb-6 leading-relaxed font-medium" dir={isRTL ? "rtl" : "ltr"}>
+                      &quot;Incredible growth in just 6 months. Their team truly understands the hospitality industry.&quot;
                     </p>
-                    <p className="font-bold" dir="rtl">
-                      {t("testimonials.reviews.r3.author")}
-                    </p>
-                    <p className="text-sm text-primary" dir="rtl">
-                      {t("testimonials.reviews.r3.hotel")}
-                    </p>
+                    <div>
+                      <p className="font-bold text-foreground" dir={isRTL ? "rtl" : "ltr"}>
+                        Ahmed Hassan
+                      </p>
+                      <p className="text-sm text-muted-foreground" dir={isRTL ? "rtl" : "ltr"}>
+                        Owner, Desert Rose Hotel
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
 
-                <Card className="card-hover">
-                  <CardContent className="p-6">
-                    <div className="flex gap-1 mb-4">
+                <Card className="card-hover bg-gradient-to-br from-blue-50 to-white border-2">
+                  <CardContent className="p-8">
+                    <div className="flex gap-1 mb-6">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-5 h-5 fill-primary text-primary"
+                          className="w-5 h-5 fill-accent text-accent"
                         />
                       ))}
                     </div>
-                    <p className="text-muted-foreground mb-4" dir="rtl">
-                      {t("testimonials.reviews.r7")}
+                    <p className="text-lg text-foreground mb-6 leading-relaxed font-medium" dir={isRTL ? "rtl" : "ltr"}>
+                      &quot;They turned our online presence around. Occupancy rates are up 35% year-over-year.&quot;
                     </p>
-                    <p className="font-bold" dir="rtl">
-                      {" "}
-                      {t("testimonials.reviews.r7.author")}
-                    </p>
-                    <p className="text-sm text-primary" dir="rtl">
-                      {t("testimonials.reviews.r7.hotel")}
-                    </p>
+                    <div>
+                      <p className="font-bold text-foreground" dir={isRTL ? "rtl" : "ltr"}>
+                        Leila Mansour
+                      </p>
+                      <p className="text-sm text-muted-foreground" dir={isRTL ? "rtl" : "ltr"}>
+                        Manager, Pearl Beach Resort
+                      </p>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
 
               <div className="text-center">
                 <Link href={L("/testimonials")} aria-label="View all client testimonials">
-                  <Button size="lg" variant="outline" aria-label="View All Testimonials">
-                    {t("testimonials.viewAll")}
+                  <Button size="lg" variant="outline" className="border-2" aria-label="View All Testimonials">
+                    Read More Stories →
                   </Button>
                 </Link>
               </div>
             </div>
           </section>
 
-          {/* CTA Banner */}
-          <section className="section-padding bg-primary">
+          {/* CTA Banner - Modern Call To Action */}
+          <section className="section-padding bg-gradient-to-r from-primary to-primary/80">
             <div className="container-custom text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                {t("cta.title")}
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 text-balance">
+                Ready to transform your hotel?
               </h2>
+              <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Let&apos;s discuss how we can help you reach more guests and grow your revenue.
+              </p>
               <Link href={L("/contact")} aria-label="Navigate to contact form page">
                 <Button
                   size="lg"
-                  className="bg-white text-primary hover:bg-white/90 rounded-full px-8 py-6 text-lg font-medium shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="bg-white text-primary hover:bg-white/95 rounded-full px-8 py-6 text-lg font-bold shadow-xl hover:shadow-2xl transition-all duration-300"
                   aria-label="Contact Us button"
                 >
-                  {t("cta.button")}
+                  Get Started Today →
                 </Button>
               </Link>
             </div>

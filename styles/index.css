@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+/* Import modern fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
 @theme {
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -73,35 +76,35 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 26%;
+    --background: 0 0% 99%;
+    --foreground: 0 0% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 26%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 26%;
+    --popover-foreground: 0 0% 15%;
 
-    --primary: 184 66% 45%;
+    --primary: 200 80% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 17% 98%;
-    --secondary-foreground: 0 0% 26%;
+    --secondary: 200 40% 96%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 210 17% 98%;
-    --muted-foreground: 0 0% 46%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 50%;
 
-    --accent: 184 66% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 35 95% 60%;
+    --accent-foreground: 0 0% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 17% 90%;
-    --input: 210 17% 90%;
-    --ring: 184 66% 45%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 200 80% 50%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     --dark-gray: 0 0% 26%;
     --light-gray: 210 17% 98%;
@@ -175,12 +178,18 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Poppins", "Tajawal", sans-serif;
+    font-family: "Sora", "Tajawal", system-ui, -apple-system, sans-serif;
     transition: all 0.3s ease-in-out;
+    letter-spacing: -0.3px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
   }
 
   [dir="rtl"] {
-    font-family: "Tajawal", "Poppins", sans-serif;
+    font-family: "Tajawal", "Sora", system-ui, -apple-system, sans-serif;
   }
 
   /* Smooth language switch animation */
@@ -203,7 +212,7 @@ All colors MUST be HSL.
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border border-border;
   }
 
   .platform-circle {

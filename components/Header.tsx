@@ -26,7 +26,7 @@ const Header = () => {
   const L = (href: string) => localizeHref(href, language);
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-background shadow-sm z-50">
+    <header className="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-md shadow-sm z-50 border-b border-border/50">
       <nav className="container-custom py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -114,7 +114,7 @@ const Header = () => {
               </span>
             </button>
             <Link href={L("/contact")} aria-label="Go to Contact Page">
-              <Button className="btn-primary" aria-label="Contact Us">{t("nav.cta")}</Button>
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-full" aria-label="Contact Us">{t("nav.cta")}</Button>
             </Link>
           </div>
 
@@ -204,7 +204,7 @@ const Header = () => {
               {t("nav.contact")}
             </Link>
             <Link href={L("/contact")} onClick={closeMenu} aria-label="Go to Contact Page">
-              <Button className="btn-primary w-full" aria-label="Contact Us">{t("nav.cta")}</Button>
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-full w-full" aria-label="Contact Us">{t("nav.cta")}</Button>
             </Link>
           </div>
         )}
